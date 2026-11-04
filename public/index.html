@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_standard" name="shell-type">
+  <title>ScanRate - Raftaki Ürünü Tara, Gerçek Yorumları Gör</title>
+  <meta name="description" content="Fiziksel ürünlerin gerçek kullanıcı yorumları ve internet değerlendirmeleri. Markette veya kitapçıda barkodu tara, anında gör.">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      "darkMode": "class",
+      "theme": {
+        "extend": {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-container-high": "#dce9ff",
+            "surface-variant": "#d3e4fe",
+            "on-secondary-container": "#00714d",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-fixed": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "primary-fixed": "#dae2fd",
+            "on-surface-variant": "#45464d",
+            "on-background": "#0b1c30",
+            "primary": "#000000",
+            "tertiary-container": "#2a1700",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container": "#e5eeff",
+            "tertiary-fixed": "#ffddb8",
+            "surface-container-low": "#eff4ff",
+            "inverse-primary": "#bec6e0",
+            "surface": "#f8f9ff",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-container": "#6cf8bb",
+            "outline": "#76777d",
+            "inverse-surface": "#213145",
+            "secondary-fixed": "#6ffbbe",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#565e74",
+            "on-primary-container": "#7c839b",
+            "outline-variant": "#c6c6cd",
+            "on-secondary-fixed-variant": "#005236",
+            "secondary": "#006c49",
+            "on-tertiary-container": "#b87500",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#131b2e",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed-dim": "#4edea3",
+            "error-container": "#ffdad6",
+            "background": "#f8f9ff",
+            "surface-dim": "#cbdbf5",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#bec6e0",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-surface": "#0b1c30"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "barcode-sm": ["JetBrains Mono"],
+            "label-md": ["Sora"],
+            "barcode-display": ["JetBrains Mono"],
+            "body-sm": ["Sora"],
+            "label-sm": ["Sora"],
+            "headline-sm": ["Sora"],
+            "body-lg": ["Sora"],
+            "headline-lg-mobile": ["Sora"],
+            "body-md": ["Sora"],
+            "headline-md":["Sora"],
+            "headline-xl": ["Sora"],
+            "headline-lg": ["Sora"]
+          },
+          "fontSize": {
+            "barcode-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "barcode-display": ["18px", { "lineHeight": "24px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.025em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col pb-12">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
+      <div class="flex items-center gap-space-xl">
+        <a class="flex items-center gap-space-xs" href="/">
+          <span class="font-headline-md text-headline-md tracking-tight font-bold text-on-surface">SCANRATE</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-space-md">
+        <a id="get-app-btn" class="inline-flex items-center justify-center px-space-md py-space-sm bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-[0_1px_3px_0_rgba(15,23,42,0.08)] hover:bg-primary transition-colors" href="scanrate://home">Get App</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="w-full pt-16 bg-surface flex-1">
+
+    <!-- ========================================== -->
+    <!-- 1. LANDING PAGE VIEW (When visiting root /) -->
+    <!-- ========================================== -->
+    <div id="home-view" class="hidden max-w-7xl mx-auto px-margin py-space-xl">
+      <div class="max-w-[760px] mx-auto px-4 py-8 flex flex-col gap-10">
+
+        <!-- Hero Card -->
+        <div class="bg-surface-container-lowest rounded-lg p-6 md:p-10 shadow-sm text-center flex flex-col items-center">
+          <h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight mb-3 max-w-xl">
+            Raftaki ürünü tara, gerçek yorumları anında gör.
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+            Markette, eczanede veya kitapçıda barkodu kamerana göster; ürünle ilgili yorumları ve puanları gör.
+          </p>
+
+          <!-- Web Barcode Search Form -->
+          <form id="barcode-search-form" onsubmit="handleBarcodeSearch(event)" class="w-full max-w-md flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">barcode</span>
+              <input id="barcode-input" type="text" placeholder="Barkod girin (örn: 9786256462526)" class="w-full pl-10 pr-4 py-3 bg-surface-container-low rounded-lg font-barcode-sm text-barcode-sm text-on-surface border border-transparent focus:border-primary focus:bg-surface-container-lowest focus:outline-none transition" required />
+            </div>
+            <button type="submit" class="px-6 py-3 bg-primary text-on-primary font-label-md text-label-md font-semibold rounded-lg hover:bg-slate-800 transition shadow-sm shrink-0">
+              İncele
+            </button>
+          </form>
+        </div>
+
+        <!-- Sample Barcode Cards -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Örnek İncelenen Ürünler</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="/9786256462526" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Celladın Güzel Kızı</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Angela Carter • Kitap</span>
+              </div>
+              <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">4.7</span>
+              </div>
+            </a>
+
+            <a href="/8690637011475" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Damak Gece Çikolata</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Nestlé • Atıştırmalık</span>
+              </div>
+              <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">4.8</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. PRODUCT DETAIL VIEW (When barcode present) -->
+    <!-- ========================================== -->
+    <div id="detail-view" class="hidden max-w-7xl mx-auto px-margin py-space-xl">
+      <div class="flex flex-col w-full">
+        <div class="w-full max-w-[760px] mx-auto px-4 py-8">
+
+          <!-- Loading State -->
+          <div id="loading-state" class="flex flex-col items-center justify-center py-20 text-center">
+            <div class="w-8 h-8 border-2 border-secondary border-t-transparent rounded-full animate-spin mb-4"></div>
+            <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Yükleniyor...</p>
+          </div>
+
+          <!-- Product Content State -->
+          <div id="content-state" class="hidden flex-col w-full">
+            <!-- Product Header Card -->
+            <div class="bg-surface-container-lowest rounded-lg p-6 md:p-8 shadow-sm mb-6 relative overflow-hidden">
+              <!-- Product Title -->
+              <div class="mb-space-lg">
+                <h1 id="product-title" class="font-headline-xl text-headline-xl text-primary tracking-tight font-bold">
+                  ---
+                </h1>
+              </div>
+              <!-- Rating Metrics Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-space-md bg-surface-container-low p-4 rounded-lg">
+                <!-- ScanRate Community Score -->
+                <div class="bg-surface-container-lowest p-3.5 rounded-lg flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SCANRATE</span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="scanrate-score" class="font-barcode-display text-barcode-display font-bold text-on-surface">★ 4.2</span>
+                    <span class="font-barcode-sm text-barcode-sm text-on-surface-variant">/ 5.0</span>
+                  </div>
+                </div>
+                <!-- Web Reviews Score -->
+                <div class="bg-surface-container-lowest p-3.5 rounded-lg flex flex-col justify-between">
+                  <div class="flex items-center justify-between mb-2">
+                    <span id="web-label" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">WEB</span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="web-score" class="font-barcode-display text-barcode-display font-bold text-on-surface">★ 4.7</span>
+                    <span class="font-barcode-sm text-barcode-sm text-on-surface-variant">/ 5.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews Section ("Kullanıcı Yorumları") -->
+            <div class="w-full">
+              <!-- Section Header -->
+              <div class="flex items-center justify-between mb-4 pb-2">
+                <div class="flex items-center gap-2">
+                  <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Kullanıcı Yorumları</h2>
+                </div>
+              </div>
+
+              <!-- Feed Stack -->
+              <div id="reviews-container" class="flex flex-col gap-4">
+              </div>
+
+              <div id="no-reviews" class="hidden bg-surface-container-lowest rounded-lg p-8 shadow-xs text-center text-on-surface-variant font-body-md">
+                Bu ürün için henüz yorum bulunmamaktadır.
+              </div>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" class="hidden flex-col items-center justify-center py-20 text-center">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">sentiment_dissatisfied</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface font-bold mb-1">Ürün Bulunamadı</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Bu barkod numarasına ait ürün kaydı bulunamadı.</p>
+            <a href="/" class="px-5 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-slate-800 transition">Ana Sayfaya Dön</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function getBarcodeFromUrl() {
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+      if (path && path !== 'index.html') {
+        return path;
+      }
+      const param = new URLSearchParams(window.location.search).get('barcode');
+      return param || null;
+    }
+
+    const currentBarcode = getBarcodeFromUrl();
+
+    function handleBarcodeSearch(e) {
+      e.preventDefault();
+      const input = document.getElementById('barcode-input');
+      const val = input.value.trim();
+      if (val) {
+        window.location.href = '/' + encodeURIComponent(val);
+      }
+    }
+
+    // Initials for avatar
+    function getInitials(name) {
+      if (!name || !name.trim()) return "KU";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    // Mask user name: Ah** Yı**
+    function maskName(name) {
+      if (!name || !name.trim()) return "Ku**";
+      return name.trim().split(/\s+/).map(w => w.length <= 2 ? w + '**' : w.slice(0, 2) + '**').join(' ');
+    }
+
+    // Mask user handle: @ah**
+    function maskHandle(handle) {
+      if (!handle || !handle.trim()) return "@ku**";
+      const clean = handle.replace(/^@/, '').trim();
+      const masked = clean.length <= 2 ? clean + '**' : clean.slice(0, 2) + '**';
+      return '@' + masked;
+    }
+
+    function timeAgo(timestamp) {
+      if (!timestamp) return 'az önce';
+      const diff = Date.now() - timestamp;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor(diff / (1000 * 60));
+      if (days > 0) return `${days}g önce`;
+      if (hours > 0) return `${hours}s önce`;
+      if (mins > 0) return `${mins}dk önce`;
+      return 'az önce';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    async function loadProductData(barcode) {
+      try {
+        // Deep link for opening in the Android app
+        const appDeepLink = 'scanrate://product/' + barcode;
+        const getAppBtn = document.getElementById('get-app-btn');
+        if (getAppBtn) {
+          getAppBtn.href = appDeepLink;
+        }
+
+        // 1. Fetch from Firestore REST API
+        const productRes = await fetch(`https://firestore.googleapis.com/v1/projects/scanrate-f0e53/databases/(default)/documents/products/${barcode}`);
+        let productData = null;
+
+        if (productRes.ok) {
+          const doc = await productRes.json();
+          if (doc && doc.fields) {
+            productData = {
+              name: doc.fields.name?.stringValue || `Ürün #${barcode}`,
+              author: doc.fields.author?.stringValue || doc.fields.category?.stringValue || '',
+              scanRateScore: parseFloat(doc.fields.scanRateScore?.doubleValue || doc.fields.scanRateScore?.integerValue || 0),
+              scanRateReviewCount: parseInt(doc.fields.scanRateReviewCount?.integerValue || 0),
+              webScore: parseFloat(doc.fields.webScore?.doubleValue || 4.7),
+              webCount: parseInt(doc.fields.webCount?.integerValue || 1200),
+              webSource: doc.fields.webSource?.stringValue || 'WEB'
+            };
+          }
+        }
+
+        // If not cached yet, call Cloud Function getProductData
+        if (!productData) {
+          const fnRes = await fetch('https://us-central1-scanrate-f0e53.cloudfunctions.net/getProductData', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ data: { barcode: barcode } })
+          });
+          if (fnRes.ok) {
+            const fnData = await fnRes.json();
+            const p = fnData.result?.product;
+            if (p) {
+              productData = {
+                name: p.name,
+                author: p.author || p.category || '',
+                scanRateScore: p.scanRateScore || 0,
+                scanRateReviewCount: p.scanRateReviewCount || 0,
+                webScore: p.webRating?.score || 4.7,
+                webCount: p.webRating?.totalReviews || 1200,
+                webSource: p.webRating?.source || 'WEB'
+              };
+            }
+          }
+        }
+
+        if (!productData) {
+          showError();
+          return;
+        }
+
+        // 2. Fetch reviews subcollection
+        const reviewsRes = await fetch(`https://firestore.googleapis.com/v1/projects/scanrate-f0e53/databases/(default)/documents/products/${barcode}/reviews`);
+        let reviews = [];
+        if (reviewsRes.ok) {
+          const revJson = await reviewsRes.json();
+          if (revJson.documents) {
+            reviews = revJson.documents.map(d => ({
+              id: d.name.split('/').pop(),
+              star: parseFloat(d.fields.star?.doubleValue || d.fields.star?.integerValue || 5),
+              comment: d.fields.comment?.stringValue || '',
+              userName: d.fields.userName?.stringValue || '',
+              userHandle: d.fields.userHandle?.stringValue || '',
+              uid: d.fields.uid?.stringValue || '',
+              timestamp: parseInt(d.fields.timestamp?.integerValue || d.fields.timestamp?.doubleValue || Date.now())
+            }));
+          }
+        }
+
+        renderPage(productData, reviews);
+
+      } catch (err) {
+        console.error('Error loading product:', err);
+        showError();
+      }
+    }
+
+    function renderPage(product, reviews) {
+      document.title = `${product.name} - SCANRATE`;
+      document.getElementById('product-title').textContent = product.name;
+
+      document.getElementById('scanrate-score').textContent = `★ ${product.scanRateReviewCount > 0 ? product.scanRateScore.toFixed(1) : 'Yeni'}`;
+      document.getElementById('web-score').textContent = `★ ${product.webScore.toFixed(1)}`;
+      document.getElementById('web-label').textContent = 'WEB';
+
+      const container = document.getElementById('reviews-container');
+      container.innerHTML = '';
+
+      if (reviews.length === 0) {
+        document.getElementById('no-reviews').classList.remove('hidden');
+      } else {
+        reviews.forEach(r => {
+          const isWeb = r.uid.startsWith('web_') ||
+                        r.userHandle.toLowerCase().includes('trendyol') ||
+                        r.userHandle.toLowerCase().includes('amazon') ||
+                        r.userHandle.toLowerCase().includes('hepsiburada') ||
+                        r.userHandle.toLowerCase().includes('kitap') ||
+                        r.userHandle.toLowerCase().includes('web');
+
+          const article = document.createElement('article');
+          article.className = 'bg-surface-container-lowest rounded-lg p-5 shadow-xs transition-shadow hover:shadow-md';
+
+          if (isWeb) {
+            article.innerHTML = `
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="inline-flex items-center gap-2 bg-surface-container px-2.5 py-1 rounded-lg">
+                  <span class="material-symbols-outlined text-secondary text-[16px]">public</span>
+                  <span class="font-label-sm text-label-sm text-on-surface font-semibold">Web İncelemesi</span>
+                </div>
+                <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+                  <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">${r.star.toFixed(1)}</span>
+                </div>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                ${escapeHtml(r.comment || 'Değerlendirme bırakılmadı.')}
+              </p>
+            `;
+          } else {
+            const rawName = r.userName || 'Kullanıcı';
+            const masked = maskName(rawName);
+            const initials = getInitials(rawName);
+            const maskedHandle = maskHandle(r.userHandle);
+            const timeStr = timeAgo(r.timestamp);
+
+            article.innerHTML = `
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface font-headline-sm text-headline-sm font-bold">
+                    ${initials}
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">${masked}</span>
+                    </div>
+                    <span class="font-barcode-sm text-barcode-sm text-on-surface-variant">${maskedHandle} • ${timeStr}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+                  <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">${r.star.toFixed(1)}</span>
+                </div>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface leading-relaxed pl-12">
+                ${escapeHtml(r.comment || 'Değerlendirme bırakılmadı.')}
+              </p>
+            `;
+          }
+
+          container.appendChild(article);
+        });
+      }
+
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('content-state').classList.remove('hidden');
+      document.getElementById('content-state').classList.add('flex');
+    }
+
+    function showError() {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('error-state').classList.remove('hidden');
+      document.getElementById('error-state').classList.add('flex');
+    }
+
+    // Route logic: root (home) or barcode (product details)
+    if (!currentBarcode) {
+      document.getElementById('home-view').classList.remove('hidden');
+    } else {
+      document.getElementById('detail-view').classList.remove('hidden');
+      loadProductData(currentBarcode);
+    }
+  </script>
+</body>
+</html>
