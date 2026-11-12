@@ -293,20 +293,203 @@
       </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- 3. PRIVACY POLICY VIEW (/privacy)          -->
+    <!-- ========================================== -->
+    <div id="privacy-view" class="hidden max-w-4xl mx-auto px-margin py-space-xl">
+      <div class="bg-surface-container-lowest rounded-lg p-6 md:p-10 shadow-sm flex flex-col gap-6">
+        <div class="border-b border-surface-container pb-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface text-label-sm font-semibold mb-3">
+            <span class="material-symbols-outlined text-[16px]">verified_user</span>
+            Resmi Politika • Son Güncelleme: 12 Kasım 2026
+          </div>
+          <h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">
+            Gizlilik Politikası (Privacy Policy)
+          </h1>
+          <p class="font-body-md text-on-surface-variant mt-2">
+            ScanRate mobil uygulaması ve web hizmetleri gizlilik ve veri koruma bildirimi.
+          </p>
+        </div>
+
+        <div class="prose max-w-none font-body-md text-on-surface flex flex-col gap-6 leading-relaxed">
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">1. Genel Bakış</h2>
+            <p class="text-on-surface-variant">
+              ScanRate ("biz", "uygulama"), kullanıcılarımızın gizliliğini temel bir hak olarak görür. Bu Gizlilik Politikası, ScanRate iOS ve Android mobil uygulamalarını ve web platformunu kullandığınızda bilgilerinizin nasıl işlendiğini, korunduğunu ve haklarınızı açıklar.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">2. Kamera Erişimi ve Barkod Tarama (Camera Usage)</h2>
+            <p class="text-on-surface-variant">
+              ScanRate, yalnızca market, eczane veya mağazalardaki fiziksel ürün barkodlarını optik olarak algılamak ve ürün bilgilerini sunmak amacıyla cihazınızın kamerasına erişim izni (<code>NSCameraUsageDescription</code>) ister.
+            </p>
+            <div class="mt-2 p-4 bg-surface-container-low rounded-lg border-l-4 border-secondary text-body-sm text-on-surface">
+              <strong>Önemli Güvence:</strong> Kamera görüntüleri hiçbir koşulda fotoğraflanmaz, kaydedilmez, saklanmaz veya sunucularımıza yüklenmez. Barkod çözümleme işlemi tamamen yerel cihaz üzerinde (on-device) anlık olarak gerçekleştirilir.
+            </div>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">3. Toplanan Bilgiler ve Kullanım Amaçları</h2>
+            <p class="text-on-surface-variant mb-2">
+              Uygulamayı kullanırken toplanan sınırlı veriler şunlardır:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 text-on-surface-variant">
+              <li><strong class="text-on-surface">Kimlik Doğrulama:</strong> Apple ile Giriş Yap (Sign in with Apple) veya Google ile Giriş Yap kullanıldığında, kimliğinizi güvenle doğrulamak adına benzersiz kullanıcı kimlik kodu (UID), ad ve kullanıcı adı işlenir.</li>
+              <li><strong class="text-on-surface">Kullanıcı Tarafından Sağlanan İçerik:</strong> Ürünler hakkında bıraktığınız puanlar, metin yorumları ve incelemeler diğer kullanıcıların bilgilendirilmesi amacıyla Firestore bulut veritabanımızda saklanır.</li>
+              <li><strong class="text-on-surface">Teknik ve Anonim Loglar:</strong> Uygulama performansını korumak ve çökmeleri tespit etmek amacıyla kişisel veri içermeyen anonim hata raporları toplanabilir.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">4. Hesap Silme ve Veri İmhası (Account & Data Deletion)</h2>
+            <p class="text-on-surface-variant">
+              Apple App Store İnceleme Kılavuzları (Madde 5.1.1(v)) uyarınca, kullanıcılarımız hesaplarını ve tüm kişisel verilerini diledikleri zaman kalıcı olarak silme hakkına sahiptir:
+            </p>
+            <div class="mt-2 p-4 bg-surface-container-low rounded-lg text-body-sm text-on-surface">
+              Uygulama içerisinden <strong>Profil &gt; Hesabı Sil</strong> seçeneğine tıklayarak veya <a href="mailto:destek@ozil.tech" class="text-primary font-semibold underline">destek@ozil.tech</a> adresine e-posta göndererek hesabınızın, profilinizin ve hesabınıza bağlı tüm yorumların veritabanımızdan kalıcı ve geri döndürülemez şekilde silinmesini sağlayabilirsiniz.
+            </div>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">5. Veri Güvenliği ve Üçüncü Taraflarla Paylaşım</h2>
+            <p class="text-on-surface-variant">
+              Kişisel verileriniz hiçbir zaman üçüncü şahıslara veya reklam ağlarına satılmaz ya da kiralanmaz. Verileriniz, Google Cloud Firebase endüstri standardı şifreleme ve güvenlik kuralları altında korunur.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">6. İletişim</h2>
+            <p class="text-on-surface-variant">
+              Gizlilik politikamızla ilgili soru, geri bildirim veya hak talepleriniz için bizimle iletişime geçebilirsiniz:
+              <br>
+              <strong>E-posta:</strong> <a href="mailto:info@ozil.tech" class="text-primary font-semibold underline">info@ozil.tech</a> / <a href="mailto:destek@ozil.tech" class="text-primary font-semibold underline">destek@ozil.tech</a>
+              <br>
+              <strong>Geliştirici:</strong> Alperen Özil • ozil.tech
+            </p>
+          </section>
+        </div>
+
+        <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+          <a href="/" class="px-5 py-2.5 bg-surface-container text-on-surface font-label-md rounded-lg hover:bg-surface-container-high transition">← Ana Sayfaya Dön</a>
+          <a href="/terms" class="text-primary font-label-md underline hover:opacity-80 transition">Kullanım Koşulları (EULA) →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. TERMS OF USE & EULA VIEW (/terms)       -->
+    <!-- ========================================== -->
+    <div id="terms-view" class="hidden max-w-4xl mx-auto px-margin py-space-xl">
+      <div class="bg-surface-container-lowest rounded-lg p-6 md:p-10 shadow-sm flex flex-col gap-6">
+        <div class="border-b border-surface-container pb-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface text-label-sm font-semibold mb-3">
+            <span class="material-symbols-outlined text-[16px]">gavel</span>
+            Standart EULA & Kullanım Şartları • Son Güncelleme: 12 Kasım 2026
+          </div>
+          <h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">
+            Kullanım Koşulları ve Lisans Sözleşmesi (Terms of Use / EULA)
+          </h1>
+          <p class="font-body-md text-on-surface-variant mt-2">
+            Apple App Store İnceleme Yönergeleri (Madde 1.2 - Kullanıcı Tarafından Oluşturulan İçerik) ile tam uyumlu resmi son kullanıcı sözleşmesi.
+          </p>
+        </div>
+
+        <div class="prose max-w-none font-body-md text-on-surface flex flex-col gap-6 leading-relaxed">
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">1. Giriş ve Şartların Kabulü</h2>
+            <p class="text-on-surface-variant">
+              ScanRate mobil uygulamasını veya web platformunu indirerek, kurarak ya da kullanarak bu Kullanım Koşulları'nı ve Son Kullanıcı Lisans Sözleşmesi'ni ("EULA") peşinen kabul etmiş sayılırsınız. Bu şartları kabul etmiyorsanız lütfen uygulamayı kullanmayınız.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2 text-error">2. Sıfır Tolerans Politikası (Zero-Tolerance Policy for Objectionable Content)</h2>
+            <div class="p-4 bg-error-container/40 rounded-lg border-l-4 border-error text-body-md text-on-surface mb-3">
+              <strong>Önemli Kural (Apple App Store Guideline 1.2):</strong> ScanRate, sakıncalı içeriklere (objectionable content) ve kötü niyetli, tacizkar veya suistimalci kullanıcılara (abusive users) karşı <strong>SIFIR TOLERANS</strong> politikası uygular.
+            </div>
+            <p class="text-on-surface-variant mb-2">Aşağıda belirtilen içeriklerin platformda paylaşılması kesinlikle yasaktır:</p>
+            <ul class="list-disc pl-6 space-y-1 text-on-surface-variant">
+              <li>Küfür, hakaret, aşağılama, tehdit veya nefret söylemi (ırk, etnik köken, din, cinsiyet, cinsel yönelim, engellilik veya diğer korunan sınıflara yönelik).</li>
+              <li>Müstehcen, cinsel içerikli, pornografik veya şiddet övücü ifadeler.</li>
+              <li>Başkalarını taciz edici, hedef gösterici, karalayıcı, iftira niteliğinde veya kişisel gizliliği ihlal eden paylaşımlar.</li>
+              <li>Yanıltıcı, sahte, spam, manipülatif veya haksız rekabet oluşturmayı hedefleyen ürün değerlendirmeleri.</li>
+              <li>Üçüncü tarafların fikri mülkiyet haklarını, ticari markalarını veya telif haklarını ihlal eden içerikler.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">3. Şikayet ve Bildirim Mekanizması (Content Reporting & Moderation)</h2>
+            <p class="text-on-surface-variant">
+              Platformun güvenliğini ve saygınlığını sağlamak adına:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 text-on-surface-variant mt-2">
+              <li>Her kullanıcı, uygulama içindeki her bir yorumun yanında bulunan <strong>"Şikayet Et" (Report)</strong> butonunu kullanarak sakıncalı içerikleri doğrudan bize bildirebilir.</li>
+              <li>Bildirilen içerikler moderatörlerimiz tarafından <strong>en geç 24 saat içinde</strong> incelenir.</li>
+              <li>Kurallara aykırı olduğu tespit edilen yorum ve içerikler derhal sistemden kaldırılır.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">4. Kullanıcı Engelleme Mekanizması (User Blocking)</h2>
+            <p class="text-on-surface-variant">
+              Kullanıcılarımız, kendilerini rahatsız eden veya sakıncalı buldukları herhangi bir içerik üreticisini <strong>"Kullanıcıyı Engelle" (Block User)</strong> fonksiyonu ile tek bir dokunuşla engelleyebilir. Bir kullanıcıyı engellediğinizde:
+            </p>
+            <ul class="list-disc pl-6 space-y-1 text-on-surface-variant mt-2">
+              <li>Engellenen kullanıcının mevcut ve gelecekteki hiçbir yorumu cihazınızda görüntülenmez.</li>
+              <li>Engellenen kullanıcıyla hiçbir etkileşime girilmez.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">5. Hesap Feshi ve Cezai Yaptırımlar (Account Suspension & Termination)</h2>
+            <p class="text-on-surface-variant">
+              Kullanım koşullarını ihlal eden, nefret söylemi yayan, tacizde bulunan veya spam yapan kullanıcıların hesapları, önceden bildirimde bulunulmaksızın derhal askıya alınabilir veya kalıcı olarak platformdan men edilebilir.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">6. Sorumluluk Sınırı (Disclaimer of Warranties)</h2>
+            <p class="text-on-surface-variant">
+              ScanRate, kullanıcıların paylaştığı kişisel deneyim ve puanların doğruluğunu garanti etmez. Uygulamada yer alan bilgiler bilgilendirme niteliğindedir. Alışveriş veya tüketim kararlarınızdan doğrudan kullanıcı sorumludur.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="font-headline-md text-headline-md font-bold mb-2">7. İletişim ve Destek</h2>
+            <p class="text-on-surface-variant">
+              Kullanım şartları, ihlal bildirimleri ve telif hakları ile ilgili her türlü soru için:
+              <br>
+              <strong>E-posta:</strong> <a href="mailto:abuse@ozil.tech" class="text-primary font-semibold underline">abuse@ozil.tech</a> / <a href="mailto:info@ozil.tech" class="text-primary font-semibold underline">info@ozil.tech</a>
+            </p>
+          </section>
+        </div>
+
+        <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+          <a href="/" class="px-5 py-2.5 bg-surface-container text-on-surface font-label-md rounded-lg hover:bg-surface-container-high transition">← Ana Sayfaya Dön</a>
+          <a href="/privacy" class="text-primary font-label-md underline hover:opacity-80 transition">Gizlilik Politikası →</a>
+        </div>
+      </div>
+    </div>
+
   </main>
 
+  <!-- Footer -->
+  <footer class="mt-auto py-8 border-t border-surface-container bg-surface-container-lowest text-center">
+    <div class="max-w-7xl mx-auto px-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-headline-sm font-bold text-on-surface">SCANRATE</span>
+        <span class="text-on-surface-variant text-body-sm">© 2026 Tüm hakları saklıdır.</span>
+      </div>
+      <div class="flex items-center gap-6 font-label-md text-body-sm text-on-surface-variant">
+        <a href="/privacy" class="hover:text-primary transition-colors">Gizlilik Politikası</a>
+        <a href="/terms" class="hover:text-primary transition-colors">Kullanım Koşulları (EULA)</a>
+        <a href="mailto:info@ozil.tech" class="hover:text-primary transition-colors">İletişim</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    function getBarcodeFromUrl() {
-      const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-      if (path && path !== 'index.html') {
-        return path;
-      }
-      const param = new URLSearchParams(window.location.search).get('barcode');
-      return param || null;
-    }
-
-    const currentBarcode = getBarcodeFromUrl();
-
     function handleBarcodeSearch(e) {
       e.preventDefault();
       const input = document.getElementById('barcode-input');
@@ -528,13 +711,45 @@
       document.getElementById('error-state').classList.add('flex');
     }
 
-    // Route logic: root (home) or barcode (product details)
-    if (!currentBarcode) {
-      document.getElementById('home-view').classList.remove('hidden');
-    } else {
-      document.getElementById('detail-view').classList.remove('hidden');
-      loadProductData(currentBarcode);
+    function initRouter() {
+      const rawPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+      const path = rawPath.toLowerCase();
+      const queryBarcode = new URLSearchParams(window.location.search).get('barcode');
+
+      const RESERVED_ROUTES = {
+        'privacy': 'privacy-view',
+        'privacy.html': 'privacy-view',
+        'gizlilik': 'privacy-view',
+        'terms': 'terms-view',
+        'terms.html': 'terms-view',
+        'kosullar': 'terms-view',
+        'kullanim-kosullari': 'terms-view',
+        'eula': 'terms-view'
+      };
+
+      if (RESERVED_ROUTES[path]) {
+        const viewId = RESERVED_ROUTES[path];
+        document.getElementById(viewId).classList.remove('hidden');
+        if (viewId === 'privacy-view') {
+          document.title = 'Gizlilik Politikası (Privacy Policy) - SCANRATE';
+        } else if (viewId === 'terms-view') {
+          document.title = 'Kullanım Koşulları ve EULA (Terms of Use) - SCANRATE';
+        }
+        return;
+      }
+
+      // Barcode lookup if provided
+      const targetBarcode = (path && path !== 'index.html') ? rawPath : queryBarcode;
+
+      if (targetBarcode) {
+        document.getElementById('detail-view').classList.remove('hidden');
+        loadProductData(targetBarcode);
+      } else {
+        document.getElementById('home-view').classList.remove('hidden');
+      }
     }
+
+    initRouter();
   </script>
 </body>
 </html>
