@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>ScanRate - Raftaki Ürünü Tara, Gerçek Yorumları Gör</title>
-  <meta name="description" content="Fiziksel ürünlerin gerçek kullanıcı yorumları ve internet değerlendirmeleri. Markette veya kitapçıda barkodu tara, anında gör.">
+  <title>ScanRate - Scan Shelf Products, See Real Reviews</title>
+  <meta name="description" content="Real consumer reviews and online ratings for physical products. Scan barcodes in stores, supermarkets or bookstores to see instant insights.">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -162,20 +162,20 @@
         <!-- Hero Card -->
         <div class="bg-surface-container-lowest rounded-lg p-6 md:p-10 shadow-sm text-center flex flex-col items-center">
           <h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight mb-3 max-w-xl">
-            Raftaki ürünü tara, gerçek yorumları anında gör.
+            Scan shelf products, see real reviews instantly.
           </h1>
           <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-8 leading-relaxed">
-            Markette, eczanede veya kitapçıda barkodu kamerana göster; ürünle ilgili yorumları ve puanları gör.
+            Point your camera at any barcode in supermarkets, pharmacies, or bookstores; get real user reviews and ratings.
           </p>
 
           <!-- Web Barcode Search Form -->
           <form id="barcode-search-form" onsubmit="handleBarcodeSearch(event)" class="w-full max-w-md flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
               <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">barcode</span>
-              <input id="barcode-input" type="text" placeholder="Barkod girin (örn: 9786256462526)" class="w-full pl-10 pr-4 py-3 bg-surface-container-low rounded-lg font-barcode-sm text-barcode-sm text-on-surface border border-transparent focus:border-primary focus:bg-surface-container-lowest focus:outline-none transition" required />
+              <input id="barcode-input" type="text" placeholder="Enter barcode (e.g. 9786256462526)" class="w-full pl-10 pr-4 py-3 bg-surface-container-low rounded-lg font-barcode-sm text-barcode-sm text-on-surface border border-transparent focus:border-primary focus:bg-surface-container-lowest focus:outline-none transition" required />
             </div>
             <button type="submit" class="px-6 py-3 bg-primary text-on-primary font-label-md text-label-md font-semibold rounded-lg hover:bg-slate-800 transition shadow-sm shrink-0">
-              İncele
+              Lookup
             </button>
           </form>
         </div>
@@ -183,14 +183,14 @@
         <!-- Sample Barcode Cards -->
         <div class="flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Örnek İncelenen Ürünler</h2>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Sample Reviewed Products</h2>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <a href="/9786256462526" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex flex-col">
-                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Celladın Güzel Kızı</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Angela Carter • Kitap</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">The Bloody Chamber</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Angela Carter • Books</span>
               </div>
               <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
                 <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -200,8 +200,8 @@
 
             <a href="/8690637011475" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
               <div class="flex flex-col">
-                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Damak Gece Çikolata</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Nestlé • Atıştırmalık</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Damak Dark Chocolate</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Nestlé • Snacks</span>
               </div>
               <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
                 <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -224,7 +224,7 @@
           <!-- Loading State -->
           <div id="loading-state" class="flex flex-col items-center justify-center py-20 text-center">
             <div class="w-8 h-8 border-2 border-secondary border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Yükleniyor...</p>
+            <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Loading product details...</p>
           </div>
 
           <!-- Product Content State -->
@@ -262,12 +262,12 @@
               </div>
             </div>
 
-            <!-- Reviews Section ("Kullanıcı Yorumları") -->
+            <!-- Reviews Section ("User Reviews") -->
             <div class="w-full">
               <!-- Section Header -->
               <div class="flex items-center justify-between mb-4 pb-2">
                 <div class="flex items-center gap-2">
-                  <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Kullanıcı Yorumları</h2>
+                  <h2 class="font-headline-md text-headline-md text-on-surface font-bold">User Reviews</h2>
                 </div>
               </div>
 
@@ -276,7 +276,7 @@
               </div>
 
               <div id="no-reviews" class="hidden bg-surface-container-lowest rounded-lg p-8 shadow-xs text-center text-on-surface-variant font-body-md">
-                Bu ürün için henüz yorum bulunmamaktadır.
+                No reviews yet for this product.
               </div>
             </div>
           </div>
@@ -284,9 +284,9 @@
           <!-- Error State -->
           <div id="error-state" class="hidden flex-col items-center justify-center py-20 text-center">
             <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">sentiment_dissatisfied</span>
-            <h3 class="font-headline-md text-headline-md text-on-surface font-bold mb-1">Ürün Bulunamadı</h3>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Bu barkod numarasına ait ürün kaydı bulunamadı.</p>
-            <a href="/" class="px-5 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-slate-800 transition">Ana Sayfaya Dön</a>
+            <h3 class="font-headline-md text-headline-md text-on-surface font-bold mb-1">Product Not Found</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">No product record could be found for this barcode.</p>
+            <a href="/" class="px-5 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-slate-800 transition">Back to Home</a>
           </div>
 
         </div>
@@ -503,7 +503,7 @@
 
     // Initials for avatar
     function getInitials(name) {
-      if (!name || !name.trim()) return "KU";
+      if (!name || !name.trim()) return "US";
       const parts = name.trim().split(/\s+/);
       if (parts.length >= 2) {
         return (parts[0][0] + parts[1][0]).toUpperCase();
@@ -511,30 +511,32 @@
       return parts[0].slice(0, 2).toUpperCase();
     }
 
-    // Mask user name: Ah** Yı**
+    // Mask user name: Ah**
     function maskName(name) {
-      if (!name || !name.trim()) return "Ku**";
-      return name.trim().split(/\s+/).map(w => w.length <= 2 ? w + '**' : w.slice(0, 2) + '**').join(' ');
+      if (!name || !name.trim()) return "Us**";
+      const clean = name.trim();
+      const firstWord = clean.split(/\s+/)[0] || clean;
+      return firstWord.length <= 2 ? firstWord + '**' : firstWord.slice(0, 2) + '**';
     }
 
-    // Mask user handle: @ah**
+    // Mask user handle: @us**
     function maskHandle(handle) {
-      if (!handle || !handle.trim()) return "@ku**";
+      if (!handle || !handle.trim()) return "@us**";
       const clean = handle.replace(/^@/, '').trim();
       const masked = clean.length <= 2 ? clean + '**' : clean.slice(0, 2) + '**';
       return '@' + masked;
     }
 
     function timeAgo(timestamp) {
-      if (!timestamp) return 'az önce';
+      if (!timestamp) return 'just now';
       const diff = Date.now() - timestamp;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor(diff / (1000 * 60 * 60));
       const mins = Math.floor(diff / (1000 * 60));
-      if (days > 0) return `${days}g önce`;
-      if (hours > 0) return `${hours}s önce`;
-      if (mins > 0) return `${mins}dk önce`;
-      return 'az önce';
+      if (days > 0) return `${days}d ago`;
+      if (hours > 0) return `${hours}h ago`;
+      if (mins > 0) return `${mins}m ago`;
+      return 'just now';
     }
 
     function escapeHtml(text) {
@@ -560,7 +562,7 @@
           const doc = await productRes.json();
           if (doc && doc.fields) {
             productData = {
-              name: doc.fields.name?.stringValue || `Ürün #${barcode}`,
+              name: doc.fields.name?.stringValue || `Product #${barcode}`,
               author: doc.fields.author?.stringValue || doc.fields.category?.stringValue || '',
               scanRateScore: parseFloat(doc.fields.scanRateScore?.doubleValue || doc.fields.scanRateScore?.integerValue || 0),
               scanRateReviewCount: parseInt(doc.fields.scanRateReviewCount?.integerValue || 0),
@@ -630,7 +632,7 @@
       document.title = `${product.name} - SCANRATE`;
       document.getElementById('product-title').textContent = product.name;
 
-      document.getElementById('scanrate-score').textContent = `★ ${product.scanRateReviewCount > 0 ? product.scanRateScore.toFixed(1) : 'Yeni'}`;
+      document.getElementById('scanrate-score').textContent = `★ ${product.scanRateReviewCount > 0 ? product.scanRateScore.toFixed(1) : 'New'}`;
       document.getElementById('web-score').textContent = `★ ${product.webScore.toFixed(1)}`;
       document.getElementById('web-label').textContent = 'WEB';
 
@@ -656,7 +658,7 @@
               <div class="flex items-center justify-between gap-3 mb-3">
                 <div class="inline-flex items-center gap-2 bg-surface-container px-2.5 py-1 rounded-lg">
                   <span class="material-symbols-outlined text-secondary text-[16px]">public</span>
-                  <span class="font-label-sm text-label-sm text-on-surface font-semibold">Web İncelemesi</span>
+                  <span class="font-label-sm text-label-sm text-on-surface font-semibold">Web Review</span>
                 </div>
                 <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
                   <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -664,11 +666,11 @@
                 </div>
               </div>
               <p class="font-body-md text-body-md text-on-surface leading-relaxed">
-                ${escapeHtml(r.comment || 'Değerlendirme bırakılmadı.')}
+                ${escapeHtml(r.comment || 'No written review provided.')}
               </p>
             `;
           } else {
-            const rawName = r.userName || 'Kullanıcı';
+            const rawName = r.userName || 'User';
             const masked = maskName(rawName);
             const initials = getInitials(rawName);
             const maskedHandle = maskHandle(r.userHandle);
@@ -693,7 +695,7 @@
                 </div>
               </div>
               <p class="font-body-md text-body-md text-on-surface leading-relaxed pl-12">
-                ${escapeHtml(r.comment || 'Değerlendirme bırakılmadı.')}
+                ${escapeHtml(r.comment || 'No written review provided.')}
               </p>
             `;
           }
