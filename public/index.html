@@ -145,7 +145,7 @@
         </a>
       </div>
       <div class="flex items-center gap-space-md">
-        <a id="get-app-btn" class="inline-flex items-center justify-center px-space-md py-space-sm bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-[0_1px_3px_0_rgba(15,23,42,0.08)] hover:bg-primary transition-colors" href="scanrate://home">Get App</a>
+        <button type="button" id="get-app-btn" class="inline-flex items-center justify-center px-space-md py-space-sm bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-[0_1px_3px_0_rgba(15,23,42,0.08)] hover:bg-primary transition-colors cursor-pointer">Get App</button>
       </div>
     </div>
   </header>
@@ -547,11 +547,10 @@
 
     async function loadProductData(barcode) {
       try {
-        // Deep link for opening in the Android app
+        // Deep link for opening in the mobile app
         const appDeepLink = 'scanrate://product/' + barcode;
-        const getAppBtn = document.getElementById('get-app-btn');
-        if (getAppBtn) {
-          getAppBtn.href = appDeepLink;
+        if (window.setScanRateDeepLink) {
+          window.setScanRateDeepLink(appDeepLink);
         }
 
         // 1. Fetch from Firestore REST API
@@ -755,5 +754,6 @@
 
     initRouter();
   </script>
+  <script src="/get-app.js" defer></script>
 </body>
 </html>
