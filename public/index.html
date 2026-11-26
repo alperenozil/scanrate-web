@@ -134,7 +134,7 @@
     };
   </script>
 </head>
-<body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col pb-12">
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
@@ -180,34 +180,15 @@
           </form>
         </div>
 
-        <!-- Sample Barcode Cards -->
+        <!-- Latest Reviewed Products -->
         <div class="flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Sample Reviewed Products</h2>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Latest Reviews</h2>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="/9786256462526" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
-              <div class="flex flex-col">
-                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">The Bloody Chamber</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Angela Carter • Books</span>
-              </div>
-              <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
-                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
-                <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">4.7</span>
-              </div>
-            </a>
-
-            <a href="/8690637011475" class="bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between">
-              <div class="flex flex-col">
-                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Damak Dark Chocolate</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant">Nestlé • Snacks</span>
-              </div>
-              <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
-                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
-                <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">4.8</span>
-              </div>
-            </a>
+          <div id="latest-reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-surface-container-lowest p-4 rounded-lg shadow-xs animate-pulse h-[72px]"></div>
+            <div class="bg-surface-container-lowest p-4 rounded-lg shadow-xs animate-pulse h-[72px]"></div>
           </div>
         </div>
 
@@ -237,8 +218,8 @@
                   ---
                 </h1>
               </div>
-              <!-- Rating Metrics Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-space-md bg-surface-container-low p-4 rounded-lg">
+              <!-- Rating Metrics -->
+              <div class="pt-space-md bg-surface-container-low p-4 rounded-lg">
                 <!-- ScanRate Community Score -->
                 <div class="bg-surface-container-lowest p-3.5 rounded-lg flex flex-col justify-between">
                   <div class="flex items-center justify-between mb-2">
@@ -246,16 +227,6 @@
                   </div>
                   <div class="flex items-baseline gap-2">
                     <span id="scanrate-score" class="font-barcode-display text-barcode-display font-bold text-on-surface">★ 4.2</span>
-                    <span class="font-barcode-sm text-barcode-sm text-on-surface-variant">/ 5.0</span>
-                  </div>
-                </div>
-                <!-- Web Reviews Score -->
-                <div class="bg-surface-container-lowest p-3.5 rounded-lg flex flex-col justify-between">
-                  <div class="flex items-center justify-between mb-2">
-                    <span id="web-label" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">WEB</span>
-                  </div>
-                  <div class="flex items-baseline gap-2">
-                    <span id="web-score" class="font-barcode-display text-barcode-display font-bold text-on-surface">★ 4.7</span>
                     <span class="font-barcode-sm text-barcode-sm text-on-surface-variant">/ 5.0</span>
                   </div>
                 </div>
@@ -547,12 +518,6 @@
 
     async function loadProductData(barcode) {
       try {
-        // Deep link for opening in the mobile app
-        const appDeepLink = 'scanrate://product/' + barcode;
-        if (window.setScanRateDeepLink) {
-          window.setScanRateDeepLink(appDeepLink);
-        }
-
         // 1. Fetch from Firestore REST API
         const productRes = await fetch(`https://firestore.googleapis.com/v1/projects/scanrate-f0e53/databases/(default)/documents/products/${barcode}`);
         let productData = null;
@@ -632,8 +597,6 @@
       document.getElementById('product-title').textContent = product.name;
 
       document.getElementById('scanrate-score').textContent = `★ ${product.scanRateReviewCount > 0 ? product.scanRateScore.toFixed(1) : 'New'}`;
-      document.getElementById('web-score').textContent = `★ ${product.webScore.toFixed(1)}`;
-      document.getElementById('web-label').textContent = 'WEB';
 
       const container = document.getElementById('reviews-container');
       container.innerHTML = '';
@@ -749,6 +712,72 @@
         loadProductData(targetBarcode);
       } else {
         document.getElementById('home-view').classList.remove('hidden');
+        loadLatestReviews();
+      }
+    }
+
+    async function loadLatestReviews() {
+      const grid = document.getElementById('latest-reviews-grid');
+      if (!grid) return;
+
+      try {
+        const res = await fetch('https://firestore.googleapis.com/v1/projects/scanrate-f0e53/databases/(default)/documents:runQuery', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId: 'products' }],
+              orderBy: [{ field: { fieldPath: 'updatedAt' }, direction: 'DESCENDING' }],
+              limit: 50
+            }
+          })
+        });
+
+        if (!res.ok) throw new Error('Failed to fetch latest reviews');
+        const rows = await res.json();
+
+        const reviewed = [];
+        for (const row of rows) {
+          const doc = row.document;
+          if (!doc || !doc.fields) continue;
+          const fields = doc.fields;
+          const reviewCount = parseInt(fields.scanRateReviewCount?.integerValue || 0, 10);
+          if (reviewCount <= 0) continue;
+
+          const barcode = fields.barcode?.stringValue || doc.name.split('/').pop();
+          const name = fields.name?.stringValue || `Product #${barcode}`;
+          const subtitle = fields.author?.stringValue || fields.brand?.stringValue || fields.category?.stringValue || barcode;
+          const score = parseFloat(fields.scanRateScore?.doubleValue ?? fields.scanRateScore?.integerValue ?? 0);
+
+          reviewed.push({ barcode, name, subtitle, score, reviewCount });
+          if (reviewed.length >= 4) break;
+        }
+
+        if (reviewed.length === 0) {
+          grid.innerHTML = '<div class="col-span-full bg-surface-container-lowest p-4 rounded-lg shadow-xs text-center text-on-surface-variant text-sm">No reviewed products yet.</div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        for (const item of reviewed) {
+          const card = document.createElement('a');
+          card.href = '/' + encodeURIComponent(item.barcode);
+          card.className = 'bg-surface-container-lowest p-4 rounded-lg shadow-xs hover:shadow-md transition flex items-center justify-between gap-3';
+          card.innerHTML = `
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">${escapeHtml(item.name)}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant truncate">${escapeHtml(item.subtitle)} • ${item.reviewCount} ${item.reviewCount === 1 ? 'review' : 'reviews'}</span>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg shrink-0">
+              <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="font-barcode-display text-barcode-sm text-on-surface font-bold">${item.score.toFixed(1)}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      } catch (err) {
+        console.error('Error loading latest reviews:', err);
+        grid.innerHTML = '<div class="col-span-full bg-surface-container-lowest p-4 rounded-lg shadow-xs text-center text-on-surface-variant text-sm">Could not load latest reviews.</div>';
       }
     }
 

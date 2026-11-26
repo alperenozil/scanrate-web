@@ -1,16 +1,6 @@
 (function () {
   const ANDROID_URL = 'https://play.google.com/store/apps/details?id=ozil.tech.scanrate';
   const IOS_URL = 'https://apps.apple.com/us/app/scanrate/id6749684353';
-  let deepLinkUrl = 'scanrate://home';
-
-  window.setScanRateDeepLink = function (url) {
-    if (!url) return;
-    deepLinkUrl = url;
-    const openAppLink = document.getElementById('get-app-open-link');
-    if (openAppLink) {
-      openAppLink.href = deepLinkUrl;
-    }
-  };
 
   function ensureDialogStyles() {
     if (document.getElementById('get-app-dialog-styles')) return;
@@ -43,10 +33,7 @@
 
     dialog.innerHTML = `
       <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <span class="inline-block font-label-sm text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">SCANRATE MOBILE</span>
-          <h1 id="get-app-dialog-title" class="font-headline-md text-xl font-bold text-primary tracking-tight">Get the ScanRate App</h1>
-        </div>
+        <h1 id="get-app-dialog-title" class="font-headline-md text-xl font-bold text-primary tracking-tight">Get the ScanRate App</h1>
         <form method="dialog">
           <button type="submit" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-[20px]">close</span>
@@ -76,13 +63,6 @@
             </div>
           </div>
           <span class="material-symbols-outlined text-[18px] text-on-surface-variant">open_in_new</span>
-        </a>
-      </div>
-      <div class="mt-5 pt-4 border-t border-surface-container flex items-center justify-between gap-3">
-        <span class="text-xs text-on-surface-variant">Already installed?</span>
-        <a id="get-app-open-link" href="${deepLinkUrl}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
-          <span>Open in App</span>
-          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
       </div>
     `;
